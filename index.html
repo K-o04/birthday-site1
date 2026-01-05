@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vishakha ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#000;
+  color:#fff;
+  font-family:'Poppins',system-ui,sans-serif;
+  overflow:hidden;
+}
+
+/* FULLSCREEN SECTIONS */
+section{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:clamp(2.5rem,6vw,5rem);
+  font-weight:700;
+  text-align:center;
+  opacity:0;
+}
+
+.neon{
+  text-shadow:
+    0 0 10px #ff4dff,
+    0 0 30px #ff4dff,
+    0 0 60px #ff4dff;
+}
+
+.gold{
+  color:#ffd36e;
+  text-shadow:
+    0 0 20px rgba(255,211,110,.8);
+}
+
+.red{
+  color:#ff4d4d;
+}
+
+/* BACKGROUND FLASH */
+.flash{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#ff4dff,transparent 60%);
+  opacity:0;
+  pointer-events:none;
+}
+
+/* FINAL CARD */
+.final{
+  flex-direction:column;
+  font-size:clamp(1.6rem,4vw,3rem);
+}
+.final span{
+  margin-top:1rem;
+  font-size:1.2rem;
+  opacity:.85;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flash"></div>
+
+<section id="s1" class="neon">HEY 👀</section>
+<section id="s2">TODAY IS NOT NORMAL</section>
+<section id="s3" class="red">IT’S HER DAY 💥</section>
+<section id="s4" class="gold">V I S H A K H A ✨</section>
+
+<section id="final" class="final neon">
+  HAPPY BIRTHDAY 🎉  
+  <span>stay rare. stay powerful.</span>
+</section>
+
+<audio id="music">
+  <source src="https://cdn.pixabay.com/audio/2023/08/30/audio_9bcb8d95a0.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const tl = gsap.timeline({ defaults:{ ease:"power3.out" }});
+const music = document.getElementById("music");
+
+window.onclick = () => {
+  music.play();
+};
+
+tl
+.to("#s1",{opacity:1,scale:1.2,duration:.6})
+.to("#s1",{opacity:0,scale:.6,duration:.4},"+=.6")
+
+.to("#s2",{opacity:1,y:-20,duration:.6})
+.to("#s2",{opacity:0,y:40,duration:.4},"+=.6")
+
+.to(".flash",{opacity:.7,duration:.1})
+.to(".flash",{opacity:0,duration:.3})
+
+.to("#s3",{opacity:1,scale:1.3,duration:.6})
+.to("#s3",{opacity:0,scale:.6,duration:.4},"+=.6")
+
+.to("#s4",{opacity:1,letterSpacing:"0.4em",duration:.8})
+.to("#s4",{opacity:0,duration:.4},"+=.8")
+
+.to("#final",{opacity:1,scale:1.1,duration:1});
+</script>
+
+</body>
+</html>
